@@ -58,7 +58,12 @@ const RouteWithLoader = ({ component: Component, ...rest }) => {
   }, []);
 
   return (
-    <Route {...rest} render={props => ( <> <Preloader show={loaded ? false : true} /> <Component {...props} /> </> ) } />
+    <Route {...rest} render={props => (
+      <>
+        <Preloader show={loaded ? false : true} />
+        <Component {...props} />
+      </>
+    )} />
   );
 };
 
@@ -71,7 +76,7 @@ const RouteWithSidebar = ({ component: Component, ...rest }) => {
   }, []);
 
   const localStorageIsSettingsVisible = () => {
-    return localStorage.getItem('settingsVisible') === 'false' ? false : true
+    return localStorage.getItem('settingsVisible') === 'false' ? false : true;
   }
 
   const [showSettings, setShowSettings] = useState(localStorageIsSettingsVisible);
@@ -93,13 +98,16 @@ const RouteWithSidebar = ({ component: Component, ...rest }) => {
           <Footer toggleSettings={toggleSettings} showSettings={showSettings} />
         </main>
       </>
-    )}
-    />
+    )} />
   );
 };
 
 export default () => (
   <Switch>
+
+    {/* 👇 Default redirect */}
+    <Redirect exact from="/" to="/dashboard/overview" />
+
     <RouteWithLoader exact path={Routes.Presentation.path} component={Presentation} />
     <RouteWithLoader exact path={Routes.Signin.path} component={Signin} />
     <RouteWithLoader exact path={Routes.Signup.path} component={Signup} />
